@@ -1,8 +1,15 @@
 # pnpm 10 reads build-script approval from here (not package.json's pnpm.onlyBuiltDependencies).
-# msw must be allowed to build; sharp/unrs-resolver are intentionally skipped. Leaving msw
-# unlisted makes a frozen install fail with ERR_PNPM_IGNORED_BUILDS.
-onlyBuiltDependencies:
-  - msw
+# sharp/unrs-resolver are intentionally skipped. Nothing needs approval: msw 3 has no install
+# script (msw 2 did, and had to be listed here).
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+# eslint-config-next 16.5 brings these plugins, which still declare ESLint <=9 as a peer. It runs
+# them on ESLint 10 anyway (react/import through its own rule-context shim, jsx-a11y as is) and
+# `pnpm lint` passes. Allow exactly that pairing so installs stay quiet; delete a line once the
+# plugin declares ^10 itself.
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-import>eslint": "10"
+    "eslint-plugin-jsx-a11y>eslint": "10"
+    "eslint-plugin-react>eslint": "10"
