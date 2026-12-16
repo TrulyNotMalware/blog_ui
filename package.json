@@ -45,7 +45,7 @@
     "eslint-config-next": "16.5.1",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "msw": "^3.0.10",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
